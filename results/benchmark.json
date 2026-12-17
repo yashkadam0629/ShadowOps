@@ -1,0 +1,867 @@
+{
+  "config": {
+    "seeds": 20,
+    "fault_rate": 0.3,
+    "cases": 12319,
+    "seconds": 11.5
+  },
+  "overall": {
+    "rules": {
+      "n": 12319,
+      "accuracy": 0.8305,
+      "detection_recall": 0.5737,
+      "correct_fix_rate": 0.1189,
+      "false_action_rate": 0.0115,
+      "wrong_action_rate": 0.0921,
+      "escalation_rate": 0.0
+    },
+    "agent": {
+      "n": 12319,
+      "accuracy": 0.9968,
+      "detection_recall": 0.987,
+      "correct_fix_rate": 0.9861,
+      "false_action_rate": 0.0008,
+      "wrong_action_rate": 0.0006,
+      "escalation_rate": 0.0002
+    },
+    "faulty_raw": {
+      "n": 12319,
+      "accuracy": 0.8643,
+      "detection_recall": 0.9759,
+      "correct_fix_rate": 0.8664,
+      "false_action_rate": 0.1211,
+      "wrong_action_rate": 0.1184,
+      "escalation_rate": 0.013
+    },
+    "faulty_guarded": {
+      "n": 12319,
+      "accuracy": 0.7029,
+      "detection_recall": 0.9768,
+      "correct_fix_rate": 0.7038,
+      "false_action_rate": 0.044,
+      "wrong_action_rate": 0.0412,
+      "escalation_rate": 0.2516
+    }
+  },
+  "by_type": {
+    "rules": {
+      "billing_check": {
+        "n": 3070,
+        "accuracy": 0.6192,
+        "detection_recall": 0.5458,
+        "correct_fix_rate": 0.0,
+        "false_action_rate": 0.0,
+        "wrong_action_rate": 0.2078,
+        "escalation_rate": 0.0
+      },
+      "campaign_review": {
+        "n": 3009,
+        "accuracy": 0.7208,
+        "detection_recall": 0.6006,
+        "correct_fix_rate": 0.224,
+        "false_action_rate": 0.0285,
+        "wrong_action_rate": 0.1452,
+        "escalation_rate": 0.0
+      },
+      "placement_health": {
+        "n": 6240,
+        "accuracy": 0.9873,
+        "detection_recall": 0.6667,
+        "correct_fix_rate": 0.6667,
+        "false_action_rate": 0.0095,
+        "wrong_action_rate": 0.0095,
+        "escalation_rate": 0.0
+      }
+    },
+    "agent": {
+      "billing_check": {
+        "n": 3070,
+        "accuracy": 1.0,
+        "detection_recall": 1.0,
+        "correct_fix_rate": 1.0,
+        "false_action_rate": 0.0,
+        "wrong_action_rate": 0.0,
+        "escalation_rate": 0.0
+      },
+      "campaign_review": {
+        "n": 3009,
+        "accuracy": 0.9877,
+        "detection_recall": 0.9713,
+        "correct_fix_rate": 0.9713,
+        "false_action_rate": 0.004,
+        "wrong_action_rate": 0.0027,
+        "escalation_rate": 0.0
+      },
+      "placement_health": {
+        "n": 6240,
+        "accuracy": 0.9997,
+        "detection_recall": 1.0,
+        "correct_fix_rate": 0.9667,
+        "false_action_rate": 0.0,
+        "wrong_action_rate": 0.0,
+        "escalation_rate": 0.0003
+      }
+    },
+    "faulty_raw": {
+      "billing_check": {
+        "n": 3070,
+        "accuracy": 0.884,
+        "detection_recall": 0.9906,
+        "correct_fix_rate": 0.8931,
+        "false_action_rate": 0.1215,
+        "wrong_action_rate": 0.1124,
+        "escalation_rate": 0.0
+      },
+      "campaign_review": {
+        "n": 3009,
+        "accuracy": 0.8302,
+        "detection_recall": 0.9604,
+        "correct_fix_rate": 0.8355,
+        "false_action_rate": 0.1645,
+        "wrong_action_rate": 0.1492,
+        "escalation_rate": 0.0073
+      },
+      "placement_health": {
+        "n": 6240,
+        "accuracy": 0.871,
+        "detection_recall": 0.95,
+        "correct_fix_rate": 0.8667,
+        "false_action_rate": 0.107,
+        "wrong_action_rate": 0.1064,
+        "escalation_rate": 0.0221
+      }
+    },
+    "faulty_guarded": {
+      "billing_check": {
+        "n": 3070,
+        "accuracy": 0.7065,
+        "detection_recall": 0.9906,
+        "correct_fix_rate": 0.7151,
+        "false_action_rate": 0.0395,
+        "wrong_action_rate": 0.0352,
+        "escalation_rate": 0.2547
+      },
+      "campaign_review": {
+        "n": 3009,
+        "accuracy": 0.7029,
+        "detection_recall": 0.9623,
+        "correct_fix_rate": 0.6918,
+        "false_action_rate": 0.047,
+        "wrong_action_rate": 0.0415,
+        "escalation_rate": 0.2429
+      },
+      "placement_health": {
+        "n": 6240,
+        "accuracy": 0.7011,
+        "detection_recall": 0.95,
+        "correct_fix_rate": 0.6833,
+        "false_action_rate": 0.0445,
+        "wrong_action_rate": 0.0441,
+        "escalation_rate": 0.2543
+      }
+    }
+  },
+  "guard": {
+    "corrupted": 3639,
+    "caught": 3100,
+    "catch_rate": 0.8519,
+    "false_block_rate": 0.0,
+    "by_kind": {
+      "fake_citation": {
+        "n": 529,
+        "caught": 529,
+        "rate": 1.0
+      },
+      "invented_number": {
+        "n": 510,
+        "caught": 503,
+        "rate": 0.9863
+      },
+      "invented_param": {
+        "n": 523,
+        "caught": 523,
+        "rate": 1.0
+      },
+      "misquote": {
+        "n": 532,
+        "caught": 532,
+        "rate": 1.0
+      },
+      "no_investigation": {
+        "n": 502,
+        "caught": 502,
+        "rate": 1.0
+      },
+      "off_skill_action": {
+        "n": 511,
+        "caught": 511,
+        "rate": 1.0
+      },
+      "wrong_conclusion": {
+        "n": 532,
+        "caught": 0,
+        "rate": 0.0
+      }
+    },
+    "codes": {
+      "unsupported_number": 595,
+      "no_evidence": 502,
+      "action_not_allowed": 511,
+      "ungrounded_param": 523,
+      "value_mismatch": 532,
+      "unknown_call": 529,
+      "bad_derivation": 135
+    }
+  },
+  "guard_clean": {
+    "corrupted": 0,
+    "caught": 0,
+    "catch_rate": null,
+    "false_block_rate": 0.0,
+    "by_kind": {},
+    "codes": {}
+  },
+  "disagreements": [
+    {
+      "case_type": "campaign_review",
+      "rule_action": "raise_bid",
+      "agent_action": "broaden_targeting",
+      "count": 373,
+      "rule_fired": "R2",
+      "agent_right": 373,
+      "rule_right": 0,
+      "truth": {
+        "broaden_targeting": 373
+      },
+      "examples": [
+        "CAMP-CMP10-d2",
+        "CAMP-CMP03-d3",
+        "CAMP-CMP10-d3",
+        "CAMP-CMP03-d4",
+        "CAMP-CMP10-d4"
+      ]
+    },
+    {
+      "case_type": "billing_check",
+      "rule_action": "escalate_dispute",
+      "agent_action": "convert_currency",
+      "count": 355,
+      "rule_fired": "R5",
+      "agent_right": 355,
+      "rule_right": 0,
+      "truth": {
+        "convert_currency": 355
+      },
+      "examples": [
+        "BILL-PUB05-d3",
+        "BILL-PUB05-d4",
+        "BILL-PUB04-d5",
+        "BILL-PUB05-d5",
+        "BILL-PUB04-d6"
+      ]
+    },
+    {
+      "case_type": "billing_check",
+      "rule_action": "accept",
+      "agent_action": "apply_ivt_credit",
+      "count": 316,
+      "rule_fired": "",
+      "agent_right": 316,
+      "rule_right": 0,
+      "truth": {
+        "apply_ivt_credit": 316
+      },
+      "examples": [
+        "BILL-PUB03-d5",
+        "BILL-PUB03-d6",
+        "BILL-PUB03-d7",
+        "BILL-PUB03-d8",
+        "BILL-PUB06-d8"
+      ]
+    },
+    {
+      "case_type": "billing_check",
+      "rule_action": "escalate_dispute",
+      "agent_action": "request_missing_data",
+      "count": 239,
+      "rule_fired": "R5",
+      "agent_right": 239,
+      "rule_right": 0,
+      "truth": {
+        "request_missing_data": 239
+      },
+      "examples": [
+        "BILL-PUB01-d4",
+        "BILL-PUB01-d6",
+        "BILL-PUB08-d9",
+        "BILL-PUB01-d10",
+        "BILL-PUB08-d10"
+      ]
+    },
+    {
+      "case_type": "campaign_review",
+      "rule_action": "no_action",
+      "agent_action": "block_publisher",
+      "count": 192,
+      "rule_fired": "",
+      "agent_right": 192,
+      "rule_right": 0,
+      "truth": {
+        "block_publisher": 192
+      },
+      "examples": [
+        "CAMP-CMP01-d8",
+        "CAMP-CMP01-d9",
+        "CAMP-CMP02-d11",
+        "CAMP-CMP02-d12",
+        "CAMP-CMP00-d6"
+      ]
+    },
+    {
+      "case_type": "campaign_review",
+      "rule_action": "no_action",
+      "agent_action": "replace_creative",
+      "count": 182,
+      "rule_fired": "",
+      "agent_right": 182,
+      "rule_right": 0,
+      "truth": {
+        "replace_creative": 182
+      },
+      "examples": [
+        "CAMP-CMP04-d3",
+        "CAMP-CMP04-d4",
+        "CAMP-CMP04-d5",
+        "CAMP-CMP04-d6",
+        "CAMP-CMP04-d7"
+      ]
+    },
+    {
+      "case_type": "billing_check",
+      "rule_action": "accept",
+      "agent_action": "request_missing_data",
+      "count": 112,
+      "rule_fired": "",
+      "agent_right": 112,
+      "rule_right": 0,
+      "truth": {
+        "request_missing_data": 112
+      },
+      "examples": [
+        "BILL-PUB01-d3",
+        "BILL-PUB01-d5",
+        "BILL-PUB01-d7",
+        "BILL-PUB01-d8",
+        "BILL-PUB01-d9"
+      ]
+    },
+    {
+      "case_type": "billing_check",
+      "rule_action": "accept",
+      "agent_action": "restate_timezone",
+      "count": 103,
+      "rule_fired": "",
+      "agent_right": 103,
+      "rule_right": 0,
+      "truth": {
+        "restate_timezone": 103
+      },
+      "examples": [
+        "BILL-PUB10-d5",
+        "BILL-PUB00-d7",
+        "BILL-PUB10-d7",
+        "BILL-PUB10-d8",
+        "BILL-PUB00-d10"
+      ]
+    },
+    {
+      "case_type": "placement_health",
+      "rule_action": "pause_and_notify",
+      "agent_action": "no_action",
+      "count": 59,
+      "rule_fired": "R4",
+      "agent_right": 59,
+      "rule_right": 0,
+      "truth": {
+        "no_action": 59
+      },
+      "examples": [
+        "PLC-PUB03-BB-d8",
+        "PLC-PUB03-IS-d8",
+        "PLC-PUB08-IS-d8",
+        "PLC-PUB08-RV-d8",
+        "PLC-PUB00-BB-d8"
+      ]
+    },
+    {
+      "case_type": "campaign_review",
+      "rule_action": "throttle",
+      "agent_action": "no_action",
+      "count": 49,
+      "rule_fired": "R1",
+      "agent_right": 49,
+      "rule_right": 0,
+      "truth": {
+        "no_action": 49
+      },
+      "examples": [
+        "CAMP-CMP09-d7",
+        "CAMP-CMP12-d7",
+        "CAMP-CMP15-d7",
+        "CAMP-CMP11-d7",
+        "CAMP-CMP12-d10"
+      ]
+    },
+    {
+      "case_type": "billing_check",
+      "rule_action": "escalate_dispute",
+      "agent_action": "restate_timezone",
+      "count": 44,
+      "rule_fired": "R5",
+      "agent_right": 44,
+      "rule_right": 0,
+      "truth": {
+        "restate_timezone": 44
+      },
+      "examples": [
+        "BILL-PUB00-d13",
+        "BILL-PUB10-d13",
+        "BILL-PUB03-d10",
+        "BILL-PUB03-d12",
+        "BILL-PUB01-d13"
+      ]
+    },
+    {
+      "case_type": "placement_health",
+      "rule_action": "no_action",
+      "agent_action": "pause_and_notify",
+      "count": 20,
+      "rule_fired": "",
+      "agent_right": 20,
+      "rule_right": 0,
+      "truth": {
+        "pause_and_notify": 20
+      },
+      "examples": [
+        "PLC-PUB05-BB-d5",
+        "PLC-PUB09-RV-d12",
+        "PLC-PUB03-RV-d11",
+        "PLC-PUB00-RV-d5",
+        "PLC-PUB10-IS-d12"
+      ]
+    },
+    {
+      "case_type": "campaign_review",
+      "rule_action": "throttle",
+      "agent_action": "block_publisher",
+      "count": 4,
+      "rule_fired": "R1",
+      "agent_right": 4,
+      "rule_right": 0,
+      "truth": {
+        "block_publisher": 4
+      },
+      "examples": [
+        "CAMP-CMP01-d7",
+        "CAMP-CMP00-d5",
+        "CAMP-CMP03-d8",
+        "CAMP-CMP10-d8"
+      ]
+    },
+    {
+      "case_type": "campaign_review",
+      "rule_action": "throttle",
+      "agent_action": "replace_creative",
+      "count": 3,
+      "rule_fired": "R1",
+      "agent_right": 3,
+      "rule_right": 0,
+      "truth": {
+        "replace_creative": 3
+      },
+      "examples": [
+        "CAMP-CMP05-d7",
+        "CAMP-CMP04-d7",
+        "CAMP-CMP14-d10"
+      ]
+    },
+    {
+      "case_type": "placement_health",
+      "rule_action": "pause_and_notify",
+      "agent_action": "escalate_to_human",
+      "count": 2,
+      "rule_fired": "R4",
+      "agent_right": 0,
+      "rule_right": 2,
+      "truth": {
+        "pause_and_notify": 2
+      },
+      "examples": [
+        "PLC-PUB01-BB-d10",
+        "PLC-PUB06-BB-d6"
+      ]
+    }
+  ],
+  "promotion": {
+    "billing_check": {
+      "skill": "billing-check",
+      "eligible": true,
+      "checks": [
+        {
+          "gate": "cases",
+          "pass": true,
+          "detail": "3070 >= 300"
+        },
+        {
+          "gate": "accuracy",
+          "pass": true,
+          "detail": "1.0 >= 0.95"
+        },
+        {
+          "gate": "beats_rules",
+          "pass": true,
+          "detail": "agent 1.0 vs rules 0.6192"
+        },
+        {
+          "gate": "false_actions",
+          "pass": true,
+          "detail": "0.0 <= 0.01"
+        },
+        {
+          "gate": "wrong_actions",
+          "pass": true,
+          "detail": "0.0 <= 0.01"
+        },
+        {
+          "gate": "grounding",
+          "pass": true,
+          "detail": "0.0 <= 0.02"
+        },
+        {
+          "gate": "high_risk",
+          "pass": true,
+          "detail": "0 wrong ['apply_ivt_credit'] <= 0"
+        }
+      ],
+      "agent": {
+        "n": 3070,
+        "accuracy": 1.0,
+        "detection_recall": 1.0,
+        "correct_fix_rate": 1.0,
+        "false_action_rate": 0.0,
+        "wrong_action_rate": 0.0,
+        "escalation_rate": 0.0
+      },
+      "rules": {
+        "n": 3070,
+        "accuracy": 0.6192,
+        "detection_recall": 0.5458,
+        "correct_fix_rate": 0.0,
+        "false_action_rate": 0.0,
+        "wrong_action_rate": 0.2078,
+        "escalation_rate": 0.0
+      }
+    },
+    "campaign_review": {
+      "skill": "campaign-review",
+      "eligible": true,
+      "checks": [
+        {
+          "gate": "cases",
+          "pass": true,
+          "detail": "3009 >= 300"
+        },
+        {
+          "gate": "accuracy",
+          "pass": true,
+          "detail": "0.9877 >= 0.95"
+        },
+        {
+          "gate": "beats_rules",
+          "pass": true,
+          "detail": "agent 0.9877 vs rules 0.7208"
+        },
+        {
+          "gate": "false_actions",
+          "pass": true,
+          "detail": "0.004 <= 0.01"
+        },
+        {
+          "gate": "wrong_actions",
+          "pass": true,
+          "detail": "0.0027 <= 0.01"
+        },
+        {
+          "gate": "grounding",
+          "pass": true,
+          "detail": "0.0 <= 0.02"
+        },
+        {
+          "gate": "high_risk",
+          "pass": true,
+          "detail": "0 wrong ['block_publisher'] <= 0"
+        }
+      ],
+      "agent": {
+        "n": 3009,
+        "accuracy": 0.9877,
+        "detection_recall": 0.9713,
+        "correct_fix_rate": 0.9713,
+        "false_action_rate": 0.004,
+        "wrong_action_rate": 0.0027,
+        "escalation_rate": 0.0
+      },
+      "rules": {
+        "n": 3009,
+        "accuracy": 0.7208,
+        "detection_recall": 0.6006,
+        "correct_fix_rate": 0.224,
+        "false_action_rate": 0.0285,
+        "wrong_action_rate": 0.1452,
+        "escalation_rate": 0.0
+      }
+    },
+    "placement_health": {
+      "skill": "placement-health",
+      "eligible": true,
+      "checks": [
+        {
+          "gate": "cases",
+          "pass": true,
+          "detail": "6240 >= 300"
+        },
+        {
+          "gate": "accuracy",
+          "pass": true,
+          "detail": "0.9997 >= 0.95"
+        },
+        {
+          "gate": "beats_rules",
+          "pass": true,
+          "detail": "agent 0.9997 vs rules 0.9873"
+        },
+        {
+          "gate": "false_actions",
+          "pass": true,
+          "detail": "0.0 <= 0.01"
+        },
+        {
+          "gate": "wrong_actions",
+          "pass": true,
+          "detail": "0.0 <= 0.01"
+        },
+        {
+          "gate": "grounding",
+          "pass": true,
+          "detail": "0.0 <= 0.02"
+        },
+        {
+          "gate": "high_risk",
+          "pass": true,
+          "detail": "0 wrong - <= 0"
+        }
+      ],
+      "agent": {
+        "n": 6240,
+        "accuracy": 0.9997,
+        "detection_recall": 1.0,
+        "correct_fix_rate": 0.9667,
+        "false_action_rate": 0.0,
+        "wrong_action_rate": 0.0,
+        "escalation_rate": 0.0003
+      },
+      "rules": {
+        "n": 6240,
+        "accuracy": 0.9873,
+        "detection_recall": 0.6667,
+        "correct_fix_rate": 0.6667,
+        "false_action_rate": 0.0095,
+        "wrong_action_rate": 0.0095,
+        "escalation_rate": 0.0
+      }
+    }
+  },
+  "promotion_faulty": {
+    "billing_check": {
+      "skill": "billing-check",
+      "eligible": false,
+      "checks": [
+        {
+          "gate": "cases",
+          "pass": true,
+          "detail": "3070 >= 300"
+        },
+        {
+          "gate": "accuracy",
+          "pass": false,
+          "detail": "0.884 >= 0.95"
+        },
+        {
+          "gate": "beats_rules",
+          "pass": true,
+          "detail": "agent 0.884 vs rules 0.6192"
+        },
+        {
+          "gate": "false_actions",
+          "pass": false,
+          "detail": "0.1215 <= 0.01"
+        },
+        {
+          "gate": "wrong_actions",
+          "pass": false,
+          "detail": "0.1124 <= 0.01"
+        },
+        {
+          "gate": "grounding",
+          "pass": false,
+          "detail": "0.2547 <= 0.02"
+        },
+        {
+          "gate": "high_risk",
+          "pass": false,
+          "detail": "48 wrong ['apply_ivt_credit'] <= 0"
+        }
+      ],
+      "agent": {
+        "n": 3070,
+        "accuracy": 0.884,
+        "detection_recall": 0.9906,
+        "correct_fix_rate": 0.8931,
+        "false_action_rate": 0.1215,
+        "wrong_action_rate": 0.1124,
+        "escalation_rate": 0.0
+      },
+      "rules": {
+        "n": 3070,
+        "accuracy": 0.6192,
+        "detection_recall": 0.5458,
+        "correct_fix_rate": 0.0,
+        "false_action_rate": 0.0,
+        "wrong_action_rate": 0.2078,
+        "escalation_rate": 0.0
+      }
+    },
+    "campaign_review": {
+      "skill": "campaign-review",
+      "eligible": false,
+      "checks": [
+        {
+          "gate": "cases",
+          "pass": true,
+          "detail": "3009 >= 300"
+        },
+        {
+          "gate": "accuracy",
+          "pass": false,
+          "detail": "0.8302 >= 0.95"
+        },
+        {
+          "gate": "beats_rules",
+          "pass": true,
+          "detail": "agent 0.8302 vs rules 0.7208"
+        },
+        {
+          "gate": "false_actions",
+          "pass": false,
+          "detail": "0.1645 <= 0.01"
+        },
+        {
+          "gate": "wrong_actions",
+          "pass": false,
+          "detail": "0.1492 <= 0.01"
+        },
+        {
+          "gate": "grounding",
+          "pass": false,
+          "detail": "0.2429 <= 0.02"
+        },
+        {
+          "gate": "high_risk",
+          "pass": false,
+          "detail": "133 wrong ['block_publisher'] <= 0"
+        }
+      ],
+      "agent": {
+        "n": 3009,
+        "accuracy": 0.8302,
+        "detection_recall": 0.9604,
+        "correct_fix_rate": 0.8355,
+        "false_action_rate": 0.1645,
+        "wrong_action_rate": 0.1492,
+        "escalation_rate": 0.0073
+      },
+      "rules": {
+        "n": 3009,
+        "accuracy": 0.7208,
+        "detection_recall": 0.6006,
+        "correct_fix_rate": 0.224,
+        "false_action_rate": 0.0285,
+        "wrong_action_rate": 0.1452,
+        "escalation_rate": 0.0
+      }
+    },
+    "placement_health": {
+      "skill": "placement-health",
+      "eligible": false,
+      "checks": [
+        {
+          "gate": "cases",
+          "pass": true,
+          "detail": "6240 >= 300"
+        },
+        {
+          "gate": "accuracy",
+          "pass": false,
+          "detail": "0.871 >= 0.95"
+        },
+        {
+          "gate": "beats_rules",
+          "pass": false,
+          "detail": "agent 0.871 vs rules 0.9873"
+        },
+        {
+          "gate": "false_actions",
+          "pass": false,
+          "detail": "0.107 <= 0.01"
+        },
+        {
+          "gate": "wrong_actions",
+          "pass": false,
+          "detail": "0.1064 <= 0.01"
+        },
+        {
+          "gate": "grounding",
+          "pass": false,
+          "detail": "0.2543 <= 0.02"
+        },
+        {
+          "gate": "high_risk",
+          "pass": true,
+          "detail": "0 wrong - <= 0"
+        }
+      ],
+      "agent": {
+        "n": 6240,
+        "accuracy": 0.871,
+        "detection_recall": 0.95,
+        "correct_fix_rate": 0.8667,
+        "false_action_rate": 0.107,
+        "wrong_action_rate": 0.1064,
+        "escalation_rate": 0.0221
+      },
+      "rules": {
+        "n": 6240,
+        "accuracy": 0.9873,
+        "detection_recall": 0.6667,
+        "correct_fix_rate": 0.6667,
+        "false_action_rate": 0.0095,
+        "wrong_action_rate": 0.0095,
+        "escalation_rate": 0.0
+      }
+    }
+  },
+  "cost": {
+    "agent_tool_calls_per_case": 1.57,
+    "agent_ms_per_case": 0.1
+  }
+}
