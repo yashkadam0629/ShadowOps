@@ -10,8 +10,13 @@
    billing skill is the obvious next experiment.
 3. **Injected failures are simpler than real ones.** Six of seven kinds are blunt
    (fake citation, misquote…) and are caught ~100%. The seventh, a wrong conclusion from
-   correct evidence, is caught 0% by grounding. Real models will mix these.
-4. **The simulator is small and clean.** 12 publishers, 16 campaigns, 14 days, one fault per
+   correct evidence, is caught 0% by grounding and 99.1% once evidence contracts are on.
+   Contracts can prove a problem *is* there; they can't prove one *isn't*. So "real
+   problem relabelled as no_action" is the residual gap.
+4. **Contracts are only as good as their thresholds.** They encode the SME's rules of
+   thumb. If a threshold is wrong, the contract will block a correct decision or let a
+   wrong one through. That is why thresholds live in one file and change after SME sessions.
+5. **The simulator is small and clean.** 12 publishers, 16 campaigns, 14 days, one fault per
    entity, no compound faults (e.g. currency *and* missing hours on the same day).
-5. **"Accuracy" counts `escalate_to_human` as wrong.** In practice, an escalation costs
+6. **"Accuracy" counts `escalate_to_human` as wrong.** In practice, an escalation costs
    someone's time but does no harm. The false/wrong-action rates are the safety metrics.
