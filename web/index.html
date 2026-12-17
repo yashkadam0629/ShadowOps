@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShadowOps</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span>ShadowOps <small>rules → agents, safely</small></div>
+  <nav id="tabs">
+    <button data-tab="overview" class="on">Overview</button>
+    <button data-tab="run">Shadow run</button>
+    <button data-tab="replay">Case replay</button>
+    <button data-tab="sme">SME agenda</button>
+    <button data-tab="promote">Promotion</button>
+    <button data-tab="skills">Skills</button>
+  </nav>
+</header>
+
+<main>
+  <section id="overview" class="tab on">
+    <h2>Benchmark</h2>
+    <p class="muted" id="bm-config">Loading…</p>
+    <div id="bm-table"></div>
+    <div class="figs">
+      <img src="/figures/accuracy_rules_vs_agent.png" alt="Accuracy, rules vs agent">
+      <img src="/figures/detection_rules_vs_agent.png" alt="Detection recall, rules vs agent">
+      <img src="/figures/guard_catch_by_kind.png" alt="Guard catch rate by failure kind">
+      <img src="/figures/guard_false_actions.png" alt="False actions before and after the guard">
+    </div>
+  </section>
+
+  <section id="run" class="tab">
+    <h2>Run a shadow evaluation</h2>
+    <div class="controls">
+      <label>First seed <input id="seed" type="number" value="0" min="0"></label>
+      <label>Worlds <input id="worlds" type="number" value="3" min="1" max="10"></label>
+      <label>Agent
+        <select id="agent">
+          <option value="offline">Offline skill agent</option>
+          <option value="faulty">Unreliable agent (tests the guard)</option>
+          <option value="llm">LLM agent (needs API key)</option>
+        </select>
+      </label>
+      <label>Fault rate <input id="frate" type="number" step="0.05" value="0.3" min="0" max="1"></label>
+      <button id="go" class="primary">Run</button>
+      <span id="run-status" class="muted"></span>
+    </div>
+    <label>Previous runs <select id="runs"></select></label>
+    <div id="run-metrics"></div>
+    <div class="controls">
+      <label>Show
+        <select id="filter">
+          <option value="disagree">Rules ≠ agent</option>
+          <option value="faults">Real faults</option>
+          <option value="blocked">Blocked by guard</option>
+          <option value="agent_wrong">Agent wrong</option>
+          <option value="all">All</option>
+        </select>
+      </label>
+    </div>
+    <div id="records"></div>
+  </section>
+
+  <section id="replay" class="tab">
+    <h2>Case replay</h2>
+    <p class="muted">Pick a case from a run. Each step shows what the agent asked, what came back, and whether every claim checks out.</p>
+    <div id="trace"><p class="muted">No case selected.</p></div>
+  </section>
+
+  <section id="sme" class="tab">
+    <h2>Logic-mapping agenda</h2>
+    <p class="muted">Where the current rules and the agent disagree, grouped into patterns. Take these to the subject-matter expert.</p>
+    <div id="sme-table"></div>
+  </section>
+
+  <section id="promote" class="tab">
+    <h2>Promotion gates</h2>
+    <p class="muted">A skill moves shadow → suggest → act only when every gate passes on the selected run <em>and</em> a named person signs off.</p>
+    <div class="controls"><label>Your name <input id="approver" placeholder="e.g. Head of BI"></label></div>
+    <div id="gates"></div>
+  </section>
+
+  <section id="skills" class="tab">
+    <h2>Skills</h2>
+    <div id="skill-list"></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
