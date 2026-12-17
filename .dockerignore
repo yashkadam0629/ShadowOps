@@ -1,0 +1,6 @@
+.git
+__pycache__
+.pytest_cache
+results/shadowops.db
+results/promotion_state.json
+.env
