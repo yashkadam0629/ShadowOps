@@ -106,7 +106,7 @@ python scripts/generate_report.py              # report.md, sme_agenda.md, figur
 python scripts/run_demo.py                     # replay one invalid-traffic case in the terminal
 python scripts/run_demo.py --action convert_currency --faulty
 uvicorn shadowops.api.app:app --reload         # dashboard at http://localhost:8000
-pytest -q                                      # 37 tests (incl. the LLM loop against fake APIs)
+pytest -q                                      # 38 tests (incl. the LLM loop against fake APIs and an MCP session)
 docker build -t shadowops . && docker run -p 8000:8000 shadowops
 ```
 
@@ -114,6 +114,21 @@ To try a real model, set `SHADOWOPS_LLM=anthropic` with `ANTHROPIC_API_KEY`, or
 `SHADOWOPS_LLM=openai` with `OPENAI_API_KEY`. `OPENAI_BASE_URL` works with any
 OpenAI-compatible server, such as Ollama or vLLM. Then pick "LLM agent" in the dashboard.
 Its decisions go through the same guard and the same gates.
+
+## MCP server
+
+The warehouse tools are also served over the **Model Context Protocol**. Run
+`python -m shadowops.mcp_server`, and any MCP client (Claude Desktop, Claude Code, an Agent
+SDK app, the MCP Inspector) can then:
+
+- list and call the same read-only tools the agents use;
+- fetch each SKILL.md as a prompt.
+
+It has been tested with the official `mcp` Python client. Claude Desktop config:
+
+```json
+{"mcpServers": {"shadowops": {"command": "python", "args": ["-m", "shadowops.mcp_server"], "cwd": "/path/to/ShadowOps"}}}
+```
 
 ## Dashboard
 
@@ -142,6 +157,7 @@ shadowops/
   governance/promotion.py gates, sign-off, watchdog, audit history
   api/app.py             FastAPI
   store.py               SQLite traces for replay
+  mcp_server.py          MCP server (stdio JSON-RPC): tools + skills as prompts
 skills/                  the three SKILL.md files
 web/                     dashboard (vanilla JS)
 docs/                    architecture, SME notes, limitations, how to migrate a rule
