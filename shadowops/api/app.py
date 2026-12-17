@@ -51,7 +51,7 @@ def _records(run_id: int) -> list[Record]:
     rows = STORE.db.execute("SELECT record FROM records WHERE run_id=?", (run_id,)).fetchall()
     if not rows:
         raise HTTPException(404, "run not found")
-    return [Record(**json.loads(r[0])) for r in rows]
+    return [Record(**{"grounding_ok": True, **json.loads(r[0])}) for r in rows]
 
 
 def _agent(a: RunIn):

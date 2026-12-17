@@ -28,7 +28,7 @@ SUBMIT = {
             "cause": {"type": "string"},
             "summary": {"type": "string", "description": "One or two sentences using only numbers present in claims."},
             "claims": {"type": "array", "items": {"type": "object", "properties": {
-                "statement": {"type": "string"}, "value": {}, "call_id": {"type": "string"}, "path": {"type": "string"},
+                "statement": {"type": "string"}, "key": {"type": "string"}, "value": {}, "call_id": {"type": "string"}, "path": {"type": "string"},
                 "op": {"type": "string", "enum": ["ratio", "diff", "sum", "product", "rel_gap"]},
                 "inputs": {"type": "array", "items": {"type": "integer"}}}, "required": ["statement", "value"]}},
         },
@@ -43,21 +43,27 @@ Every number in claims must be copied from a tool result (cite call_id and path 
 or "publishers[2].ctr"), or derived from earlier claims with op + inputs. Do not mention numbers you did not cite.
 If the data does not support an action, choose escalate_to_human (or the skill's escalate action).
 
+Evidence contracts: your action is only executed if your claims, tagged with these `key` names, meet its conditions
+(thresholds as in the skill):
+{contracts}
+
 {body}"""
 
 
 class LLMAgent:
-    def __init__(self, provider: str | None = None, model: str | None = None, max_turns: int = 12):
+    def __init__(self, provider: str | None = None, model: str | None = None, max_turns: int = 12,
+                 http: httpx.Client | None = None):
         self.provider = provider or os.getenv("SHADOWOPS_LLM", "anthropic")
         self.model = model or os.getenv("SHADOWOPS_MODEL", "claude-sonnet-4-5" if self.provider == "anthropic" else "gpt-4o-mini")
         self.max_turns = max_turns
         self.name = f"llm:{self.model}"
-        self.http = httpx.Client(timeout=120)
+        self.http = http or httpx.Client(timeout=120)
 
     # ---------------------------------------------------------------- loop
     def decide(self, case: Case, skill, tools) -> Decision:
         defs = tools.registry.schemas(skill.tools) + [SUBMIT]
-        system = RULES.format(actions=", ".join(skill.actions), body=skill.body)
+        contracts = "\n".join(f"  {a}: {c}" for a, c in (skill.evidence or {}).items()) or "  (none)"
+        system = RULES.format(actions=", ".join(skill.actions), body=skill.body, contracts=contracts)
         msgs = [{"role": "user", "content": case.brief()}]
         tokens = 0
         for _ in range(self.max_turns):
@@ -96,7 +102,7 @@ class LLMAgent:
     def _chat(self, system, msgs, defs):
         if self.provider == "anthropic":
             r = self.http.post("https://api.anthropic.com/v1/messages", headers={
-                "x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01"},
+                "x-api-key": os.getenv("ANTHROPIC_API_KEY", ""), "anthropic-version": "2023-06-01"},
                 json={"model": self.model, "max_tokens": 2000, "system": system, "tools": defs, "messages": msgs})
             r.raise_for_status()
             j = r.json()

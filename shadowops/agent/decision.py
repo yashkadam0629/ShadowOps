@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 
 class Claim(BaseModel):
     statement: str
+    key: str | None = None           # stable name the skill's evidence contracts refer to
     value: Any
     call_id: str | None = None       # raw claim: where the value came from
     path: str | None = None          # e.g. "today.publisher_revenue" or "publishers[3].ctr"

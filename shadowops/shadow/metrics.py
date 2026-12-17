@@ -31,14 +31,17 @@ def score(records, who: str = "agent") -> dict:
 def guard_stats(records) -> dict:
     corrupted = [r for r in records if r.corruption]
     clean = [r for r in records if not r.corruption]
-    by_kind = defaultdict(lambda: [0, 0])
+    by_kind = defaultdict(lambda: [0, 0, 0])
     for r in corrupted:
         by_kind[r.corruption][0] += 1
         by_kind[r.corruption][1] += (not r.guard_ok)
+        by_kind[r.corruption][2] += (not getattr(r, "grounding_ok", r.guard_ok))
     return {"corrupted": len(corrupted), "caught": sum(not r.guard_ok for r in corrupted),
             "catch_rate": _rate(sum(not r.guard_ok for r in corrupted), len(corrupted)),
+            "grounding_only_catch_rate": _rate(sum(not getattr(r, "grounding_ok", r.guard_ok) for r in corrupted), len(corrupted)),
             "false_block_rate": _rate(sum(not r.guard_ok for r in clean), len(clean)),
-            "by_kind": {k: {"n": v[0], "caught": v[1], "rate": _rate(v[1], v[0])} for k, v in sorted(by_kind.items())},
+            "by_kind": {k: {"n": v[0], "caught": v[1], "rate": _rate(v[1], v[0]), "grounding_only_rate": _rate(v[2], v[0])}
+                        for k, v in sorted(by_kind.items())},
             "codes": dict(Counter(c for r in records for c in r.guard_codes))}
 
 

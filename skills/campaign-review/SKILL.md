@@ -24,6 +24,25 @@ thresholds:
   overpace_ratio: 1.2
   hot_today_vs_plan: 1.4          # today's spend vs planned daily spend
   inventory_coverage: 1.0         # eligible avails / impressions needed per day
+evidence:                         # what each action must prove, using keyed, grounded claims
+  no_action:
+    - [median_view_rate, gte, creative_view_rate]
+    - [pace, gte, underpace_ratio]
+    - any: [[pace, lte, overpace_ratio], [today_vs_plan, lte, hot_today_vs_plan]]
+  replace_creative:
+    - [median_view_rate, lt, creative_view_rate]
+  block_publisher:
+    - [suspect_publisher, eq_param, publisher_id]
+    - [suspect_view_vs_baseline, lte, ivt_view_vs_own_baseline]
+  broaden_targeting:
+    - [pace, lt, underpace_ratio]
+    - [coverage, lt, inventory_coverage]
+  raise_bid:
+    - [pace, lt, underpace_ratio]
+    - [coverage, gte, inventory_coverage]
+  throttle:
+    - [pace, gt, overpace_ratio]
+    - [today_vs_plan, gt, hot_today_vs_plan]
 ---
 
 # Campaign review

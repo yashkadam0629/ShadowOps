@@ -19,6 +19,25 @@ thresholds:
   tz_match: 0.02
   ivt_rate: 0.05
   verification_gap: 0.08
+evidence:
+  accept:
+    - [hours, gte, 24]
+    - [currency, eq, USD]
+    - [imp_gap, abs_lte, tolerance]
+    - [verification_gap, gte, -verification_gap]
+    - [ivt_rate, lte, ivt_rate]
+  request_missing_data:
+    - [hours, lt, 24]
+  convert_currency:
+    - [currency, ne, USD]
+    - [fx_gap, abs_lte, fx_match]
+  apply_ivt_credit:
+    - any: [[verification_gap, lt, -verification_gap], [ivt_rate, gt, ivt_rate]]
+  restate_timezone:
+    - [imp_gap, abs_gt, tolerance]
+    - [tz_gap, abs_lte, tz_match]
+  escalate_dispute:
+    - [imp_gap, abs_gt, tolerance]
 ---
 
 # Billing check

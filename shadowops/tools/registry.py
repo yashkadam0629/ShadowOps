@@ -123,7 +123,8 @@ class ToolRegistry:
         return {"campaign_id": campaign_id, "advertiser": adv, "budget_usd": round(budget, 2), "cpm_usd": cpm,
                 "start_day": s, "end_day": e, "target_regions": regions.split(","), "target_formats": fmts.split(","),
                 "spend_to_date_usd": round(spent, 2), "elapsed_fraction": round(elapsed / days_total, 4),
-                "spent_fraction": round(spent / budget, 4) if budget else 0.0, "days_remaining": max(0, e - day)}
+                "spent_fraction": round(spent / budget, 4) if budget else 0.0,
+                "planned_daily_spend_usd": round(budget / days_total, 2), "days_remaining": max(0, e - day)}
 
     def campaign_delivery(self, campaign_id, day, lookback=3):
         rows = self._q("""SELECT day, SUM(impressions), SUM(clicks), SUM(viewable), SUM(spend_usd) FROM delivery_hourly

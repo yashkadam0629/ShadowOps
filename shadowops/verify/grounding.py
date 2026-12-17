@@ -11,6 +11,8 @@ Checks
   G7 ungrounded_param  an action parameter (e.g. publisher_id) never appeared in any result
   G8 no_evidence       non-trivial action with no claims at all
   G9 tool_not_allowed  the agent called a tool outside the skill's tool list
+  G10 contract_failed  the action's evidence contract (SKILL.md `evidence:`) is not met by
+                       the agent's own claims: real evidence, wrong conclusion
 """
 from __future__ import annotations
 
@@ -22,6 +24,7 @@ from ..agent.decision import Decision
 from ..agent.paths import PathError, compute, resolve, same
 from ..skills.loader import Skill
 from ..tools.registry import ToolSession
+from .contracts import check_contract
 
 BENIGN = {"no_action", "accept"}
 CONSTANTS = {24.0, 7.0, 1.0, 0.0}
@@ -42,7 +45,7 @@ def _strip_ids(text: str) -> str:
     return re.sub(r"\b[A-Z]{2,}\d+(?:-[A-Z]+)?\b", " ", text)
 
 
-def check(decision: Decision, skill: Skill, tools: ToolSession) -> Verdict:
+def check(decision: Decision, skill: Skill, tools: ToolSession, contracts: bool = True) -> Verdict:
     issues: list[dict] = []
 
     def bad(code, msg, **kw):
@@ -90,4 +93,6 @@ def check(decision: Decision, skill: Skill, tools: ToolSession) -> Verdict:
 
     if decision.action not in BENIGN and not decision.claims:
         bad("no_evidence", "non-trivial action with no claims")
+    if contracts and decision.action in skill.actions:
+        issues.extend(check_contract(decision, skill))
     return Verdict(ok=not issues, issues=issues)

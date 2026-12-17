@@ -13,6 +13,14 @@ thresholds:
   outage_vs_median: 0.2        # today's avails below 20% of the 7-day median
   sibling_ok: 0.6              # sibling placements on the same publisher still above 60% of yesterday
   soft_drop_vs_yesterday: 0.7
+evidence:
+  no_action:
+    - [supply_vs_median, gte, outage_vs_median]
+  pause_and_notify:
+    - [supply_vs_median, lt, outage_vs_median]
+    - [sibling_vs_yesterday, gte, sibling_ok]
+  escalate_to_human:
+    - [supply_vs_median, lt, outage_vs_median]
 ---
 
 # Placement health

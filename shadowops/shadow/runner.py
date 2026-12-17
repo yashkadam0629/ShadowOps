@@ -38,6 +38,7 @@ class Record:
     corruption: str | None
     guard_ok: bool
     guard_codes: list[str]
+    grounding_ok: bool            # layer 1 only (G1–G9), for the ablation
     executed_action: str          # what act-mode would do after the guard
     agent_tool_calls: int
     agent_ms: float
@@ -69,6 +70,7 @@ def run_case(case: Case, world: World, reg: ToolRegistry, skills: dict[str, Skil
     ms = (time.perf_counter() - t0) * 1000
     corruption = dec.params.pop("_corruption", None)
     v = check(dec, skill, sess)
+    g_ok = check(dec, skill, sess, contracts=False).ok
     executed = dec.action if v.ok else "escalate_to_human"
     trace = {}
     if keep_trace:
@@ -76,7 +78,7 @@ def run_case(case: Case, world: World, reg: ToolRegistry, skills: dict[str, Skil
                                                   for c in sess.calls],
                  "decision": dec.model_dump(), "guard": v.issues}
     return Record(case.case_id, case.case_type, case.day, case.subject, truth.action, truth.cause, truth.params,
-                  rd.action, rd.cause, dec.agent, dec.action, dec.params, dec.cause, corruption, v.ok, v.codes(), executed,
+                  rd.action, rd.cause, dec.agent, dec.action, dec.params, dec.cause, corruption, v.ok, v.codes(), g_ok, executed,
                   len(sess.calls), round(ms, 2), trace)
 
 

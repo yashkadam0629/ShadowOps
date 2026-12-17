@@ -24,6 +24,7 @@ class Skill:
     thresholds: dict[str, float]
     body: str
     path: Path
+    evidence: dict = None
 
     def t(self, key: str) -> float:
         return float(self.thresholds[key])
@@ -39,7 +40,8 @@ def load_skill(path: Path) -> Skill:
         if k not in meta:
             raise ValueError(f"{path}: front matter missing {k}")
     return Skill(meta["name"], meta["case_type"], meta.get("description", ""), list(meta["tools"]),
-                 dict(meta["actions"]), dict(meta.get("risk") or {}), dict(meta["thresholds"]), body.strip(), path)
+                 dict(meta["actions"]), dict(meta.get("risk") or {}), dict(meta["thresholds"]), body.strip(), path,
+                 dict(meta.get("evidence") or {}))
 
 
 def load_skills(directory: Path = SKILLS_DIR) -> dict[str, Skill]:

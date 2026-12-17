@@ -106,3 +106,34 @@ def test_faulty_agent_mostly_blocked_and_clean_never(world, skills):
 
 def test_cases_sampling(world):
     assert len(cases_for(world, every=5)) < len(cases_for(world))
+
+
+def test_contract_blocks_wrong_conclusion_on_real_evidence(world, skills, reg):
+    case, d, s = _grounded(world, skills, reg, "convert_currency")
+    d.action = "accept"                       # claims are all real, conclusion is wrong
+    v = check(d, skills[case.case_type], s)
+    assert not v.ok and v.codes() == ["contract_failed"]
+    assert check(d, skills[case.case_type], s, contracts=False).ok     # grounding alone can't see it
+
+
+def test_contract_blocks_throttle_on_healthy_campaign(world, skills, reg):
+    t = next(t for t in world.truths.values() if t.case_type == "campaign_review" and t.cause == "healthy")
+    case = Case(case_id=t.case_id, case_type=t.case_type, day=t.day, subject=t.subject)
+    s = reg.session()
+    d = OfflineAgent().decide(case, skills[case.case_type], s)
+    assert d.action == "no_action" and check(d, skills[case.case_type], s).ok
+    d.action = "throttle"
+    assert "contract_failed" in check(d, skills[case.case_type], s).codes()
+
+
+def test_contract_param_must_match_suspect(world, skills, reg):
+    case, d, s = _grounded(world, skills, reg, "block_publisher")
+    other = next(p for p in ("PUB00", "PUB01", "PUB02") if p != d.params["publisher_id"])
+    d.params["publisher_id"] = other          # a real publisher id, but not the one the evidence points at
+    assert "contract_failed" in check(d, skills[case.case_type], s).codes()
+
+
+def test_every_skill_action_has_a_contract_or_is_escalation(skills):
+    for s in skills.values():
+        for a in s.actions:
+            assert a in s.evidence or a.startswith("escalate"), (s.name, a)
