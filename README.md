@@ -1,5 +1,7 @@
 # ShadowOps
 
+[![ci](https://github.com/yashkadam0629/ShadowOps/actions/workflows/ci.yml/badge.svg)](https://github.com/yashkadam0629/ShadowOps/actions/workflows/ci.yml)
+
 **Moving ad operations from rules to agents, without trusting the agent on day one.**
 
 Most ad-tech teams run on threshold rules: "spend > 1.35× plan → throttle", "revenue gap
