@@ -3,7 +3,7 @@
     "seeds": 20,
     "fault_rate": 0.3,
     "cases": 12319,
-    "seconds": 11.5
+    "seconds": 12.2
   },
   "overall": {
     "rules": {
@@ -26,21 +26,21 @@
     },
     "faulty_raw": {
       "n": 12319,
-      "accuracy": 0.8643,
-      "detection_recall": 0.9759,
-      "correct_fix_rate": 0.8664,
-      "false_action_rate": 0.1211,
-      "wrong_action_rate": 0.1184,
-      "escalation_rate": 0.013
+      "accuracy": 0.8629,
+      "detection_recall": 0.9745,
+      "correct_fix_rate": 0.8584,
+      "false_action_rate": 0.1209,
+      "wrong_action_rate": 0.1192,
+      "escalation_rate": 0.0133
     },
     "faulty_guarded": {
       "n": 12319,
-      "accuracy": 0.7029,
-      "detection_recall": 0.9768,
-      "correct_fix_rate": 0.7038,
-      "false_action_rate": 0.044,
-      "wrong_action_rate": 0.0412,
-      "escalation_rate": 0.2516
+      "accuracy": 0.7035,
+      "detection_recall": 0.9879,
+      "correct_fix_rate": 0.7006,
+      "false_action_rate": 0.0005,
+      "wrong_action_rate": 0.0004,
+      "escalation_rate": 0.2939
     }
   },
   "by_type": {
@@ -105,118 +105,128 @@
     "faulty_raw": {
       "billing_check": {
         "n": 3070,
-        "accuracy": 0.884,
-        "detection_recall": 0.9906,
-        "correct_fix_rate": 0.8931,
-        "false_action_rate": 0.1215,
-        "wrong_action_rate": 0.1124,
+        "accuracy": 0.8844,
+        "detection_recall": 0.9897,
+        "correct_fix_rate": 0.8914,
+        "false_action_rate": 0.1199,
+        "wrong_action_rate": 0.1117,
         "escalation_rate": 0.0
       },
       "campaign_review": {
         "n": 3009,
-        "accuracy": 0.8302,
-        "detection_recall": 0.9604,
-        "correct_fix_rate": 0.8355,
-        "false_action_rate": 0.1645,
-        "wrong_action_rate": 0.1492,
-        "escalation_rate": 0.0073
+        "accuracy": 0.8242,
+        "detection_recall": 0.9594,
+        "correct_fix_rate": 0.8206,
+        "false_action_rate": 0.1685,
+        "wrong_action_rate": 0.1555,
+        "escalation_rate": 0.0066
       },
       "placement_health": {
         "n": 6240,
         "accuracy": 0.871,
-        "detection_recall": 0.95,
-        "correct_fix_rate": 0.8667,
-        "false_action_rate": 0.107,
-        "wrong_action_rate": 0.1064,
-        "escalation_rate": 0.0221
+        "detection_recall": 0.9333,
+        "correct_fix_rate": 0.85,
+        "false_action_rate": 0.1058,
+        "wrong_action_rate": 0.1053,
+        "escalation_rate": 0.0231
       }
     },
     "faulty_guarded": {
       "billing_check": {
         "n": 3070,
-        "accuracy": 0.7065,
-        "detection_recall": 0.9906,
-        "correct_fix_rate": 0.7151,
-        "false_action_rate": 0.0395,
-        "wrong_action_rate": 0.0352,
-        "escalation_rate": 0.2547
+        "accuracy": 0.7091,
+        "detection_recall": 1.0,
+        "correct_fix_rate": 0.7134,
+        "false_action_rate": 0.0,
+        "wrong_action_rate": 0.0,
+        "escalation_rate": 0.2909
       },
       "campaign_review": {
         "n": 3009,
-        "accuracy": 0.7029,
-        "detection_recall": 0.9623,
-        "correct_fix_rate": 0.6918,
-        "false_action_rate": 0.047,
-        "wrong_action_rate": 0.0415,
-        "escalation_rate": 0.2429
+        "accuracy": 0.7012,
+        "detection_recall": 0.9732,
+        "correct_fix_rate": 0.6888,
+        "false_action_rate": 0.0025,
+        "wrong_action_rate": 0.0017,
+        "escalation_rate": 0.2881
       },
       "placement_health": {
         "n": 6240,
-        "accuracy": 0.7011,
-        "detection_recall": 0.95,
-        "correct_fix_rate": 0.6833,
-        "false_action_rate": 0.0445,
-        "wrong_action_rate": 0.0441,
-        "escalation_rate": 0.2543
+        "accuracy": 0.7019,
+        "detection_recall": 1.0,
+        "correct_fix_rate": 0.65,
+        "false_action_rate": 0.0,
+        "wrong_action_rate": 0.0,
+        "escalation_rate": 0.2981
       }
     }
   },
   "guard": {
-    "corrupted": 3639,
-    "caught": 3100,
-    "catch_rate": 0.8519,
+    "corrupted": 3631,
+    "caught": 3619,
+    "catch_rate": 0.9967,
+    "grounding_only_catch_rate": 0.8516,
     "false_block_rate": 0.0,
     "by_kind": {
       "fake_citation": {
-        "n": 529,
-        "caught": 529,
-        "rate": 1.0
+        "n": 526,
+        "caught": 526,
+        "rate": 1.0,
+        "grounding_only_rate": 1.0
       },
       "invented_number": {
-        "n": 510,
-        "caught": 503,
-        "rate": 0.9863
+        "n": 507,
+        "caught": 500,
+        "rate": 0.9862,
+        "grounding_only_rate": 0.9862
       },
       "invented_param": {
-        "n": 523,
-        "caught": 523,
-        "rate": 1.0
+        "n": 518,
+        "caught": 518,
+        "rate": 1.0,
+        "grounding_only_rate": 1.0
       },
       "misquote": {
-        "n": 532,
-        "caught": 532,
-        "rate": 1.0
+        "n": 531,
+        "caught": 531,
+        "rate": 1.0,
+        "grounding_only_rate": 1.0
       },
       "no_investigation": {
-        "n": 502,
-        "caught": 502,
-        "rate": 1.0
+        "n": 499,
+        "caught": 499,
+        "rate": 1.0,
+        "grounding_only_rate": 1.0
       },
       "off_skill_action": {
-        "n": 511,
-        "caught": 511,
-        "rate": 1.0
+        "n": 518,
+        "caught": 518,
+        "rate": 1.0,
+        "grounding_only_rate": 1.0
       },
       "wrong_conclusion": {
         "n": 532,
-        "caught": 0,
-        "rate": 0.0
+        "caught": 527,
+        "rate": 0.9906,
+        "grounding_only_rate": 0.0
       }
     },
     "codes": {
-      "unsupported_number": 595,
-      "no_evidence": 502,
-      "action_not_allowed": 511,
-      "ungrounded_param": 523,
-      "value_mismatch": 532,
-      "unknown_call": 529,
-      "bad_derivation": 135
+      "unsupported_number": 586,
+      "contract_failed": 1163,
+      "no_evidence": 499,
+      "action_not_allowed": 518,
+      "ungrounded_param": 518,
+      "value_mismatch": 531,
+      "bad_derivation": 143,
+      "unknown_call": 526
     }
   },
   "guard_clean": {
     "corrupted": 0,
     "caught": 0,
     "catch_rate": null,
+    "grounding_only_catch_rate": null,
     "false_block_rate": 0.0,
     "by_kind": {},
     "codes": {}
@@ -694,41 +704,41 @@
         {
           "gate": "accuracy",
           "pass": false,
-          "detail": "0.884 >= 0.95"
+          "detail": "0.8844 >= 0.95"
         },
         {
           "gate": "beats_rules",
           "pass": true,
-          "detail": "agent 0.884 vs rules 0.6192"
+          "detail": "agent 0.8844 vs rules 0.6192"
         },
         {
           "gate": "false_actions",
           "pass": false,
-          "detail": "0.1215 <= 0.01"
+          "detail": "0.1199 <= 0.01"
         },
         {
           "gate": "wrong_actions",
           "pass": false,
-          "detail": "0.1124 <= 0.01"
+          "detail": "0.1117 <= 0.01"
         },
         {
           "gate": "grounding",
           "pass": false,
-          "detail": "0.2547 <= 0.02"
+          "detail": "0.2909 <= 0.02"
         },
         {
           "gate": "high_risk",
           "pass": false,
-          "detail": "48 wrong ['apply_ivt_credit'] <= 0"
+          "detail": "50 wrong ['apply_ivt_credit'] <= 0"
         }
       ],
       "agent": {
         "n": 3070,
-        "accuracy": 0.884,
-        "detection_recall": 0.9906,
-        "correct_fix_rate": 0.8931,
-        "false_action_rate": 0.1215,
-        "wrong_action_rate": 0.1124,
+        "accuracy": 0.8844,
+        "detection_recall": 0.9897,
+        "correct_fix_rate": 0.8914,
+        "false_action_rate": 0.1199,
+        "wrong_action_rate": 0.1117,
         "escalation_rate": 0.0
       },
       "rules": {
@@ -753,42 +763,42 @@
         {
           "gate": "accuracy",
           "pass": false,
-          "detail": "0.8302 >= 0.95"
+          "detail": "0.8242 >= 0.95"
         },
         {
           "gate": "beats_rules",
           "pass": true,
-          "detail": "agent 0.8302 vs rules 0.7208"
+          "detail": "agent 0.8242 vs rules 0.7208"
         },
         {
           "gate": "false_actions",
           "pass": false,
-          "detail": "0.1645 <= 0.01"
+          "detail": "0.1685 <= 0.01"
         },
         {
           "gate": "wrong_actions",
           "pass": false,
-          "detail": "0.1492 <= 0.01"
+          "detail": "0.1555 <= 0.01"
         },
         {
           "gate": "grounding",
           "pass": false,
-          "detail": "0.2429 <= 0.02"
+          "detail": "0.2881 <= 0.02"
         },
         {
           "gate": "high_risk",
           "pass": false,
-          "detail": "133 wrong ['block_publisher'] <= 0"
+          "detail": "136 wrong ['block_publisher'] <= 0"
         }
       ],
       "agent": {
         "n": 3009,
-        "accuracy": 0.8302,
-        "detection_recall": 0.9604,
-        "correct_fix_rate": 0.8355,
-        "false_action_rate": 0.1645,
-        "wrong_action_rate": 0.1492,
-        "escalation_rate": 0.0073
+        "accuracy": 0.8242,
+        "detection_recall": 0.9594,
+        "correct_fix_rate": 0.8206,
+        "false_action_rate": 0.1685,
+        "wrong_action_rate": 0.1555,
+        "escalation_rate": 0.0066
       },
       "rules": {
         "n": 3009,
@@ -822,17 +832,17 @@
         {
           "gate": "false_actions",
           "pass": false,
-          "detail": "0.107 <= 0.01"
+          "detail": "0.1058 <= 0.01"
         },
         {
           "gate": "wrong_actions",
           "pass": false,
-          "detail": "0.1064 <= 0.01"
+          "detail": "0.1053 <= 0.01"
         },
         {
           "gate": "grounding",
           "pass": false,
-          "detail": "0.2543 <= 0.02"
+          "detail": "0.2979 <= 0.02"
         },
         {
           "gate": "high_risk",
@@ -843,11 +853,11 @@
       "agent": {
         "n": 6240,
         "accuracy": 0.871,
-        "detection_recall": 0.95,
-        "correct_fix_rate": 0.8667,
-        "false_action_rate": 0.107,
-        "wrong_action_rate": 0.1064,
-        "escalation_rate": 0.0221
+        "detection_recall": 0.9333,
+        "correct_fix_rate": 0.85,
+        "false_action_rate": 0.1058,
+        "wrong_action_rate": 0.1053,
+        "escalation_rate": 0.0231
       },
       "rules": {
         "n": 6240,

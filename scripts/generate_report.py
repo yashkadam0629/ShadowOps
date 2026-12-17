@@ -55,18 +55,25 @@ grouped("false_action_rate", ["faulty_raw", "faulty_guarded"], "guard_false_acti
         "Unreliable agent: wrong actions on healthy cases, before and after the guard", "false action rate")
 
 g = R["guard"]["by_kind"]
-fig, ax = plt.subplots(figsize=(7.5, 3.2), dpi=150)
+fig, ax = plt.subplots(figsize=(7.5, 3.6), dpi=150)
 kinds = list(g)
-vals = [g[k]["rate"] for k in kinds]
-ax.barh(range(len(kinds)), vals, color=["#00b894" if v > 0.5 else "#f47230" for v in vals], height=0.6)
-for i, (k, v) in enumerate(zip(kinds, vals)):
-    ax.text(v + 0.01, i, f"{v:.0%}  (n={g[k]['n']})", va="center", fontsize=8, color="#444444")
-ax.set_yticks(range(len(kinds)), [k.replace("_", " ") for k in kinds])
-ax.set_xlim(0, 1.25)
-ax.set_title("Grounding guard: share of injected agent failures blocked", fontsize=10, loc="left")
+ys = range(len(kinds))
+h = 0.38
+l1 = [g[k]["grounding_only_rate"] for k in kinds]
+l2 = [g[k]["rate"] for k in kinds]
+ax.barh([y + h / 2 for y in ys], l1, h * 0.92, color="#9c9c9c", label="Layer 1: grounding only")
+ax.barh([y - h / 2 for y in ys], l2, h * 0.92, color="#00b894", label="Layer 1 + 2: grounding + evidence contracts")
+for y, k, v in zip(ys, kinds, l2):
+    ax.text(v + 0.01, y - h / 2, f"{v:.0%}", va="center", fontsize=7, color="#444444")
+for y, v in zip(ys, l1):
+    ax.text(v + 0.01, y + h / 2, f"{v:.0%}", va="center", fontsize=7, color="#888888")
+ax.set_yticks(list(ys), [f"{k.replace('_', ' ')} (n={g[k]['n']})" for k in kinds])
+ax.set_xlim(0, 1.15)
+ax.set_title("Guard: share of injected agent failures blocked, by layer", fontsize=10, loc="left")
 style(ax)
 ax.xaxis.grid(True, color="#eeeeee")
 ax.yaxis.grid(False)
+ax.legend(frameon=False, fontsize=8, ncol=2, loc="upper left", bbox_to_anchor=(0, -0.1))
 fig.tight_layout()
 fig.savefig(FIG / "guard_catch_by_kind.png")
 plt.close(fig)
@@ -86,11 +93,13 @@ for t in TYPES:
     md += [f"\n### {NICE[t]}\n", H] + [row(w, t) for w in ["rules", "agent", "faulty_raw", "faulty_guarded"]]
 gd = R["guard"]
 md += ["\n## Grounding guard\n", f"Injected failures: {gd['corrupted']:,}; blocked {gd['caught']:,} ({gd['catch_rate']:.1%}). "
+       f"Grounding alone: {gd['grounding_only_catch_rate']:.1%}. "
        f"Clean decisions wrongly blocked: {gd['false_block_rate']:.2%} (faulty run), {R['guard_clean']['false_block_rate']:.2%} (clean run).\n",
-       "| Failure kind | n | Blocked |", "|---|---|---|"]
-md += [f"| {k} | {v['n']} | {v['rate']:.1%} |" for k, v in gd["by_kind"].items()]
-md += ["\n`wrong_conclusion` (real evidence, wrong but allowed action) is invisible to grounding by design. "
-       "It is caught one level up: the promotion gates below measure accuracy in shadow mode, and the faulty agent never gets promoted.\n",
+       "| Failure kind | n | Grounding only | + evidence contracts |", "|---|---|---|---|"]
+md += [f"| {k} | {v['n']} | {v['grounding_only_rate']:.1%} | {v['rate']:.1%} |" for k, v in gd["by_kind"].items()]
+md += ["\n`wrong_conclusion` (real evidence, wrong but allowed action) is invisible to grounding by design; the evidence "
+       "contracts in each SKILL.md catch it. What still slips through is a real problem relabelled as `no_action` where no "
+       "single claim proves the problem is absent (e.g. one fraudulent publisher). The promotion gates are the last line for that.\n",
        "## Promotion gates\n", "| Skill | Agent (clean) eligible | Failed gates | Faulty agent eligible | Failed gates |", "|---|---|---|---|---|"]
 for t in TYPES:
     a, f = R["promotion"][t], R["promotion_faulty"][t]

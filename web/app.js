@@ -28,7 +28,7 @@ function metricTable(rows) {
 async function loadBenchmark() {
   try {
     const b = await api("/api/benchmark");
-    $("#bm-config").textContent = `${b.config.seeds} simulated two-week exchanges · ${b.config.cases.toLocaleString()} review cases · guard blocked ${(b.guard.catch_rate * 100).toFixed(1)}% of injected agent failures with ${(b.guard_clean.false_block_rate * 100).toFixed(2)}% false blocks.`;
+    $("#bm-config").textContent = `${b.config.seeds} simulated two-week exchanges · ${b.config.cases.toLocaleString()} review cases · guard blocked ${(b.guard.catch_rate * 100).toFixed(1)}% of injected agent failures (grounding alone: ${(b.guard.grounding_only_catch_rate * 100).toFixed(1)}%) with ${(b.guard_clean.false_block_rate * 100).toFixed(2)}% of correct decisions blocked.`;
     $("#bm-table").innerHTML = metricTable([
       ["Rules engine", b.overall.rules], ["Agent (skills)", b.overall.agent],
       ["Unreliable agent, no guard", b.overall.faulty_raw], ["Unreliable agent + guard", b.overall.faulty_guarded],
@@ -82,7 +82,7 @@ async function openCase(caseId) {
   h += `<div class="step decision"><b>Decision: ${esc(dec.action)}</b> ${dec.params && Object.keys(dec.params).length ? esc(JSON.stringify(dec.params)) : ""}
     <p>${esc(dec.summary)}</p><table><tr><th>#</th><th>Claim</th><th>Value</th><th>Source</th><th></th></tr>
     ${(dec.claims || []).map((c, i) => `<tr><td>${i}</td><td>${esc(c.statement)}</td><td class="num">${esc(JSON.stringify(c.value))}</td>
-      <td>${c.op ? `${esc(c.op)}(${c.inputs.join(", ")})` : `${esc(c.call_id)} → ${esc(c.path)}`}</td><td>${bad.has(i) ? '<span class="bad">✗</span>' : '<span class="ok">✓</span>'}</td></tr>`).join("")}</table></div>`;
+      <td>${c.op ? `${esc(c.op)}(${c.inputs.join(", ")})` : `${esc(c.call_id)} → ${esc(c.path)}`}${c.key ? ` <span class="pill">${esc(c.key)}</span>` : ""}</td><td>${bad.has(i) ? '<span class="bad">✗</span>' : '<span class="ok">✓</span>'}</td></tr>`).join("")}</table></div>`;
   h += issues.length
     ? `<div class="step guard-bad"><b>Guard blocked this decision</b><ul>${issues.map((i) => `<li><code>${esc(i.code)}</code> ${esc(i.msg)}</li>`).join("")}</ul></div>`
     : `<div class="step guard-ok"><b>Guard: every claim traced to a tool result</b></div>`;
